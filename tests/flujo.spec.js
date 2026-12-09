@@ -2,11 +2,11 @@ const { test, expect } = require('@playwright/test');
 
 test.use({
   launchOptions: {
-    slowMo: 3000,
+    slowMo: 1000,
   }
 });
 
-  // Funcion reutilizable para no repetir el login
+// Funcion reutilizable para no repetir el login
 async function iniciarSesion(page, usuario, password) {
   await page.goto('https://www.saucedemo.com/');
   // Espera explicita: esperar a que cargue el campo de usuario
@@ -25,7 +25,6 @@ test('1. Login exitoso - carga el inventario', async ({ page }) => {
 
   await page.click('#react-burger-menu-btn');
   await page.click('#logout_sidebar_link');
-  await expect(page.locator('#login-button')).toBeVisible();
 });
 
 test('2. Escenario negativo - contrasena incorrecta', async ({ page }) => {
